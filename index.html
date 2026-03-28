@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rick & Morty — Multiversal Database</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: display font + body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="site-header">
+    <div class="header-glow"></div>
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-portal">◉</span>
+        <div class="logo-text">
+          <h1>RICK &amp; MORTY</h1>
+          <p class="logo-sub">Multiversal Character Database</p>
+        </div>
+      </div>
+
+      <!-- Controles de filtro e busca -->
+      <div class="controls">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar personagem..."
+          aria-label="Buscar personagem"
+        />
+        <select id="status-filter" class="filter-select" aria-label="Filtrar por status">
+          <option value="">Todos os status</option>
+          <option value="alive">Alive</option>
+          <option value="dead">Dead</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CONTADOR DE RESULTADOS ===== -->
+  <div class="results-bar" id="results-bar" aria-live="polite"></div>
+
+  <!-- ===== ÁREA PRINCIPAL ===== -->
+  <main class="main-content">
+
+    <!-- Estado: carregando -->
+    <div class="state-loading" id="loading" role="status" aria-label="Carregando personagens">
+      <div class="portal-spinner">
+        <div class="portal-ring ring-1"></div>
+        <div class="portal-ring ring-2"></div>
+        <div class="portal-ring ring-3"></div>
+        <span class="portal-icon">◉</span>
+      </div>
+      <p class="loading-text">Abrindo portal interdimensional<span class="dots">...</span></p>
+    </div>
+
+    <!-- Estado: erro -->
+    <div class="state-error hidden" id="error" role="alert">
+      <span class="error-icon">⚠</span>
+      <h2>Falha na transmissão</h2>
+      <p id="error-message">Não foi possível conectar ao multiverso. Tente novamente.</p>
+      <button id="retry-btn" class="btn-retry">↺ Tentar novamente</button>
+    </div>
+
+    <!-- Estado: sem resultados -->
+    <div class="state-empty hidden" id="empty" aria-live="polite">
+      <span class="empty-icon">◌</span>
+      <p>Nenhum personagem encontrado nesta dimensão.</p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div class="cards-grid" id="cards-grid" aria-label="Lista de personagens"></div>
+
+    <!-- Paginação -->
+    <div class="pagination" id="pagination" aria-label="Paginação"></div>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="site-footer">
+    <p>Dados fornecidos pela <a href="https://rickandmortyapi.com" target="_blank" rel="noopener">Rick and Morty API</a> &mdash; Projeto acadêmico</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
